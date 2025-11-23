@@ -1,0 +1,158 @@
+/* Screenshots Carousel Fix */
+#screenshots .carousel {
+  width: 100% !important;
+  position: relative;
+}
+
+#screenshots .carousel-inner {
+  width: 100% !important;
+  position: relative;
+}
+
+#screenshots .carousel-item {
+  width: 100% !important;
+  position: relative;
+}
+
+#screenshots .carousel-control-prev,
+#screenshots .carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#screenshots .carousel-control-prev {
+  left: 20px;
+}
+
+#screenshots .carousel-control-next {
+  right: 20px;
+}
+
+#screenshots .carousel-control-prev:hover,
+#screenshots .carousel-control-next:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+  background: rgba(255, 255, 255, 1);
+}
+
+#screenshots .carousel-control-prev-icon,
+#screenshots .carousel-control-next-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
+}
+
+#screenshots .carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  margin-bottom: 0;
+  z-index: 10;
+}
+
+#screenshots .carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+#screenshots .carousel-indicators .active {
+  background-color: rgba(255, 255, 255, 1);
+  transform: scale(1.2);
+}
+
+/* Responsive Layout */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App main {
+  flex: 1;
+  padding-top: 76px; /* Account for fixed navbar */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .App main {
+    padding-top: 56px; /* Smaller navbar on mobile */
+  }
+  
+  /* Ensure all sections are responsive */
+  section {
+    scroll-margin-top: 60px;
+  }
+  
+  /* Improve mobile spacing */
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .App main {
+    padding-top: 70px;
+  }
+  
+  section {
+    scroll-margin-top: 70px;
+  }
+}
+
+/* Smooth scroll enhancement */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Ensure images and media are responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Improve text readability on small screens */
+@media (max-width: 576px) {
+  .display-5 {
+    font-size: 2rem !important;
+  }
+  
+  .lead {
+    font-size: 1rem !important;
+  }
+}
+
+/* Navbar styling */
+.navbar {
+  z-index: 1030;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
